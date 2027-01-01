@@ -25,7 +25,7 @@ Cada versión se publica en **Releases**. Las compilaciones de cada cambio está
 | Windows | `Nebula-Office-Spreadsheet_…_x64-setup.exe` |
 | macOS | `.dmg` (Intel y Apple Silicon) |
 | Linux | `.deb`, `.rpm` o `.AppImage` |
-| Web | `nebula-spreadsheet-web` y abre http://localhost:4321, o el `.zip` en cualquier hosting estático |
+| Web | `nebula-spreadsheet-web` y abre http://localhost:4323, o el `.zip` en cualquier hosting estático |
 | Android | `Nebula-Office-Spreadsheet-android.apk` (64 bits) |
 | iOS | Solo simulador, por ahora. En un iPhone se puede usar la versión web e instalarla desde Safari |
 
@@ -71,7 +71,7 @@ Hace falta Rust, Node 20+ y `rustup target add wasm32-unknown-unknown`.
 
 ```sh
 npm install
-npm run web         # versión web en http://localhost:4321
+npm run web         # versión web en http://localhost:4323
 npm run app         # app de escritorio en desarrollo
 npm run app:build   # instaladores para el sistema actual
 cargo test -p sheet-core

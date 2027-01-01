@@ -1,0 +1,48 @@
+# Temporal: arranca en un Mac los archivos ya compilados.
+name: Pruebas en Mac
+on: { push: { branches: [pruebas-mac] } }
+permissions: { contents: read, actions: read }
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { name: macOS, path: a, run-id: 53066422861, github-token: "${{ github.token }}" }
+      - run: |
+          mkdir -p shots
+          hdiutil attach a/*.dmg -mountpoint /tmp/dmg -nobrowse
+          ls -la /tmp/dmg; cp -R /tmp/dmg/*.app /Applications/
+          app="/Applications/Nebula Office Spreadsheet.app"
+          codesign --verify --deep --strict --verbose=2 "$app"; lipo -archs "$app"/Contents/MacOS/*
+          plutil -p "$app/Contents/Info.plist"
+          open "$app"; sleep 15; screencapture -x shots/mac.png || true
+          pgrep -fl "Spreadsheet.app/Contents/MacOS" || { echo "::error::la app no sigue abierta"; log show --last 1m --predicate 'process CONTAINS "pread"' | tail -40; exit 1; }
+          timeout 5 ls -laR ~/Documents || perl -e 'alarm 5; exec @ARGV' ls -laR "$HOME/Documents" || true
+          printf 'a,b\n1,2\n3,4\n' > /tmp/prueba.csv
+          open -a "$app" /tmp/prueba.csv; sleep 8; screencapture -x shots/mac-csv.png || true
+          perl -e 'alarm 5; exec @ARGV' ls -laR "$HOME/Documents" || true
+          chmod +x a/nebula-spreadsheet-web-macos; (./a/nebula-spreadsheet-web-macos & echo $! > /tmp/p); sleep 3
+          curl -sSI http://localhost:4321/ | head -5; kill $(cat /tmp/p)
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: { name: mac-capturas, path: shots, retention-days: 1 }
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { name: iOS-simulador, path: a, run-id: 53066422861, github-token: "${{ github.token }}" }
+      - run: |
+          mkdir -p shots; ditto -x -k a/*.zip x; app="$(find x -name '*.app' -type d | head -1)"
+          id="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print([x["udid"] for k in sorted(d) if "iOS" in k for x in d[k] if x["name"].startswith("iPhone")][-1])')"
+          xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b | tail -1
+          xcrun simctl install "$id" "$app"
+          b=com.nebulasyst.office.spreadsheet
+          xcrun simctl launch "$id" $b; sleep 25; xcrun simctl io "$id" screenshot shots/ios.png
+          xcrun simctl spawn "$id" launchctl list | grep $b || { echo "::error::la app no sigue abierta"; exit 1; }
+          find "$(xcrun simctl get_app_container "$id" $b data)" -name '*.xlsx' -ls
+          xcrun simctl terminate "$id" $b; xcrun simctl launch "$id" $b; sleep 8; xcrun simctl io "$id" screenshot shots/ios-2.png
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: { name: ios-capturas, path: shots, retention-days: 1 }
