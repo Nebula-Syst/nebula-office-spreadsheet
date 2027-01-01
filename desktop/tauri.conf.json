@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Nebula Office Spreadsheet",
+  "version": "0.1.0",
+  "identifier": "com.nebulasyst.office.spreadsheet",
+  "build": { "frontendDist": "../dist", "beforeBuildCommand": "npm run build" },
+  "app": {
+    "windows": [{
+      "title": "Spreadsheet", "width": 1320, "height": 820, "minWidth": 480, "minHeight": 400,
+      "decorations": false, "shadow": true, "visible": false
+    }],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "publisher": "Nebula Systems",
+    "homepage": "https://github.com/Nebula-Syst/nebula-office-spreadsheet",
+    "copyright": "© Nebula Systems. AGPL-3.0",
+    "license": "AGPL-3.0-only",
+    "targets": "all",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "category": "Productivity",
+    "shortDescription": "Hoja de cálculo compatible con Excel",
+    "fileAssociations": [
+      { "ext": ["xlsx"], "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "role": "Editor", "name": "Libro de Excel" },
+      { "ext": ["csv", "tsv"], "mimeType": "text/csv", "role": "Viewer", "name": "Tabla de texto" }
+    ],
+    "macOS": { "minimumSystemVersion": "11.0", "signingIdentity": "-" },
+    "windows": { "nsis": { "languages": ["Spanish", "English"], "installMode": "currentUser",
+      "installerIcon": "icons/icon.ico", "uninstallerIcon": "icons/icon.ico",
+      "headerImage": "../packaging/logo/instalador-cabecera.bmp", "sidebarImage": "../packaging/logo/instalador-lateral.bmp" } }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "",
+      "requireSignedVersion": true,
+      "endpoints": ["https://github.com/Nebula-Syst/nebula-office-spreadsheet/releases/latest/download/latest.json"],
+      "windows": { "installMode": "quiet" }
+    }
+  }
+}

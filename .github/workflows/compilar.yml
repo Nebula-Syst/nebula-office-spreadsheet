@@ -1,0 +1,239 @@
+# Prueba y compila Nebula Office Spreadsheet para todas las plataformas.
+#  · En cada cambio en main, o a mano (Actions → Compilar → Run workflow).
+#  · Al crear un tag v*: usa el tag como versión y publica todos los archivos en Releases.
+#    Con sufijo (v1.2.0-beta.1) se marca como versión preliminar.
+#  · A mano indicando una versión: lo mismo, pero en un borrador que solo ve el equipo.
+name: Compilar
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths-ignore: ["**.md"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versión para un borrador de Release (p. ej. v0.1.0). Vacío: solo compilar"
+        required: false
+
+env:
+  VERSION: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || inputs.version || '' }}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compilar-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  escritorio:
+    name: ${{ matrix.nombre }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nombre: Windows, os: windows-latest, bundles: nsis }
+          - { nombre: Linux, os: ubuntu-22.04, bundles: "deb,rpm,appimage" }
+          - { nombre: macOS, os: macos-15, bundles: "app,dmg", destino: universal-apple-darwin }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: rustup update stable && rustup default stable && rustup target add wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - if: runner.os == 'macOS'
+        run: rustup target add x86_64-apple-darwin aarch64-apple-darwin
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev libxdo-dev libssl-dev rpm
+      - run: node packaging/version.mjs "$VERSION"
+        shell: bash
+      - run: npm ci
+      - run: npm run build
+      - name: Pruebas
+        run: cargo test -p sheet-core -p nebula-spreadsheet
+      - name: App
+        shell: bash
+        env:
+          # Firma las actualizaciones: las apps solo instalan lo firmado con esta clave.
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          firma=()
+          if [ -n "$TAURI_SIGNING_PRIVATE_KEY" ]; then
+            firma=(--config '{"bundle":{"createUpdaterArtifacts":true}}')
+            grep -q '"pubkey": ""' desktop/tauri.conf.json && { echo "::error::Falta la clave pública en desktop/tauri.conf.json"; exit 1; }
+          elif [ -n "$VERSION" ]; then
+            echo "::warning::Sin TAURI_SIGNING_PRIVATE_KEY las apps avisan de las versiones nuevas, pero no se actualizan solas"
+          fi
+          destino=()
+          [ -z "${{ matrix.destino }}" ] || destino=(--target ${{ matrix.destino }})
+          npx tauri build --bundles ${{ matrix.bundles }} ${destino[@]+"${destino[@]}"} ${firma[@]+"${firma[@]}"}
+      - name: Versión web
+        run: cargo build --release -p nebula-spreadsheet-web
+      - name: Reunir archivos
+        shell: bash
+        run: |
+          mkdir salida
+          if [ "$RUNNER_OS" = Windows ]; then
+            cp target/release/bundle/nsis/*.exe* salida/
+            cp target/release/nebula-spreadsheet-web.exe salida/
+          elif [ "$RUNNER_OS" = macOS ]; then
+            cp target/universal-apple-darwin/release/bundle/dmg/*.dmg salida/
+            cp target/universal-apple-darwin/release/bundle/macos/*.app.tar.gz* salida/ 2>/dev/null || true
+            cp target/release/nebula-spreadsheet-web salida/nebula-spreadsheet-web-macos
+          else
+            cp target/release/bundle/{deb/*.deb,rpm/*.rpm,appimage/*.AppImage*} salida/
+            cp target/release/nebula-spreadsheet-web salida/nebula-spreadsheet-web-linux
+            (cd dist && zip -qr ../salida/nebula-spreadsheet-web-estatica.zip .)
+          fi
+          ls -la salida
+      - uses: actions/upload-artifact@v7
+        with: { name: "${{ matrix.nombre }}", path: salida, if-no-files-found: error, retention-days: 14 }
+
+  android:
+    name: Android
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 17 }
+      - run: rustup update stable && rustup default stable && rustup target add wasm32-unknown-unknown aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
+      - uses: Swatinem/rust-cache@v2
+      - run: node packaging/version.mjs "$VERSION"
+        shell: bash
+      - run: npm ci
+      # APK para móviles de 64 bits, todavía sin firmar.
+      - name: APK
+        run: |
+          export NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          npx tauri android init --ci
+          node packaging/android.mjs
+          npx tauri icon packaging/logo/iconos.json -o desktop/icons
+          npx tauri android build --apk --target aarch64
+      # La clave solo existe en este paso. Siempre tiene que ser la misma: si cambia,
+      # Android no deja actualizar la app sin desinstalarla.
+      - name: Firmar
+        env:
+          CLAVE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          # SHA-256 del certificado, para comprobar que nunca cambia (variable del repositorio).
+          HUELLA: ${{ vars.ANDROID_HUELLA }}
+        run: |
+          bt="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          ks="$RUNNER_TEMP/clave.jks"
+          trap 'rm -f "$ks"' EXIT
+          nombre=Nebula-Office-Spreadsheet-android.apk
+          if [ -n "$CLAVE" ]; then
+            printf %s "$CLAVE" | base64 -d > "$ks"
+          elif [ -n "$VERSION" ]; then
+            echo "::error::Falta el secreto ANDROID_KEYSTORE_BASE64: no se publica sin la firma fija"
+            exit 1
+          else
+            # Sin el secreto (pull requests de fuera, por ejemplo) se firma con una clave de usar y tirar.
+            nombre=Nebula-Office-Spreadsheet-android-pruebas.apk HUELLA=
+            export KS_PASS=pruebas
+            keytool -genkeypair -keystore "$ks" -storetype PKCS12 -alias nebula-office -keyalg RSA -keysize 2048 -validity 365 -dname CN=pruebas -storepass "$KS_PASS"
+          fi
+          apk="$(find desktop/gen/android -name '*-release-unsigned.apk')"
+          [ -f "$apk" ]
+          mkdir salida
+          "$bt/zipalign" -P 16 4 "$apk" "salida/$nombre"
+          "$bt/apksigner" sign --ks "$ks" --ks-key-alias nebula-office --ks-pass env:KS_PASS "salida/$nombre"
+          rm -f salida/*.idsig
+          "$bt/apksigner" verify --verbose --print-certs "salida/$nombre" | tee /tmp/firma.txt
+          [ -z "$HUELLA" ] || grep -q "certificate SHA-256 digest: $HUELLA" /tmp/firma.txt || { echo "::error::El APK no está firmado con la clave de siempre"; exit 1; }
+          "$bt/aapt2" dump badging "salida/$nombre" > /tmp/datos.txt
+          grep -E "^package|SdkVersion|native-code|debuggable" /tmp/datos.txt
+          version="$(node -p 'require("./desktop/tauri.conf.json").version')"
+          grep -qF "versionName='$version'" /tmp/datos.txt || { echo "::error::El APK no lleva la versión $version"; exit 1; }
+          ls -la salida
+      - uses: actions/upload-artifact@v7
+        with: { name: Android, path: salida, if-no-files-found: error, retention-days: 14 }
+
+  ios:
+    name: iOS (simulador)
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: rustup update stable && rustup default stable && rustup target add wasm32-unknown-unknown aarch64-apple-ios aarch64-apple-ios-sim
+      - uses: Swatinem/rust-cache@v2
+      - run: node packaging/version.mjs "$VERSION"
+        shell: bash
+      - run: npm ci
+      # El simulador no necesita cuenta de desarrollador; un iPhone real, sí.
+      - name: App
+        run: |
+          npx tauri ios init --ci
+          npx tauri icon packaging/logo/iconos.json -o desktop/icons
+          npx tauri ios build --debug --target aarch64-sim
+          mkdir salida
+          app="$(find desktop/gen/apple/build -name '*.app' -type d | head -1)"
+          ditto -c -k --keepParent "$app" salida/Nebula-Office-Spreadsheet-ios-simulador.zip
+          ls -la salida
+      - uses: actions/upload-artifact@v7
+        with: { name: iOS-simulador, path: salida, if-no-files-found: error, retention-days: 14 }
+
+  publicar:
+    name: Release
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.version != ''
+    # Espera a Windows, Linux, macOS, web y Android. iOS se añade después: a veces GitHub
+    # tarda mucho en tener un Mac libre y no debe retener la versión.
+    needs: [escritorio, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { path: salida, merge-multiple: true, pattern: "{Windows,Linux,macOS,Android}" }
+      - name: Publicar
+        run: |
+          tag="v${VERSION#v}"
+          for f in salida/*' '*; do [ -e "$f" ] && mv "$f" "${f// /-}"; done
+          if ls salida/*.sig >/dev/null 2>&1; then node packaging/actualizaciones.mjs salida "$tag"; fi
+          cd salida
+          rm -f *.sig
+          sha256sum * > /tmp/SHA256SUMS.txt && mv /tmp/SHA256SUMS.txt .
+          ls -la
+          opciones=()
+          [[ "$tag" == *-* ]] && opciones+=(--prerelease)
+          [[ "$GITHUB_REF" == refs/tags/* ]] || opciones+=(--draft --target "$GITHUB_SHA")
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" * --clobber
+            # Si había un borrador de ensayo, el tag lo convierte en versión publicada.
+            if [[ "$GITHUB_REF" == refs/tags/* ]]; then gh release edit "$tag" --draft=false; fi
+          else
+            gh release create "$tag" * --title "Nebula Office Spreadsheet $tag" --generate-notes "${opciones[@]}"
+          fi
+
+  publicar-ios:
+    name: Añadir iOS a la Release
+    needs: [publicar, ios]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { path: salida, name: iOS-simulador }
+      - run: |
+          cd salida
+          tag="v${VERSION#v}"
+          gh release download "$tag" -p SHA256SUMS.txt
+          sed -i '/ios-simulador/d' SHA256SUMS.txt
+          sha256sum *.zip >> SHA256SUMS.txt
+          gh release upload "$tag" * --clobber

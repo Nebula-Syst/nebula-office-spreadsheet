@@ -1,0 +1,3 @@
+# Las fórmulas se evalúan con recursión: la pila de WebAssembly, de 1 MB, se queda corta.
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "link-arg=-zstack-size=16777216"]

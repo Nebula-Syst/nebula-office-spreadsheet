@@ -1,0 +1,22 @@
+{
+  "name": "nebula-office-spreadsheet",
+  "private": true,
+  "version": "0.1.0",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri",
+    "build": "node build.mjs",
+    "web": "node build.mjs && cargo run --release -p nebula-spreadsheet-web",
+    "app": "node build.mjs && tauri dev",
+    "app:build": "tauri build"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "^6.0.2",
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/cli": "^2.13.1",
+    "@tauri-apps/plugin-opener": "^2.7.3",
+    "esbuild": "^0.28.2",
+    "lucide": "^1.98.0"
+  }
+}

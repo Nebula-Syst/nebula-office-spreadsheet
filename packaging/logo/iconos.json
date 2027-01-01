@@ -1,0 +1,7 @@
+{
+  "default": "../../ui/public/icon.svg",
+  "bg_color": "#0b7f99",
+  "android_fg": "android.svg",
+  "android_fg_scale": 100,
+  "android_monochrome": "android-mono.svg"
+}

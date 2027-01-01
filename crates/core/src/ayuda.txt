@@ -1,0 +1,496 @@
+SUM|número1; [número2]; …|Suma números
+AVERAGE|número1; [número2]; …|Media aritmética
+COUNT|valor1; [valor2]; …|Cuenta las celdas con números
+COUNTA|valor1; [valor2]; …|Cuenta las celdas que no están vacías
+COUNTBLANK|rango|Cuenta las celdas vacías
+MAX|número1; [número2]; …|El número más grande
+MIN|número1; [número2]; …|El número más pequeño
+MEDIAN|número1; [número2]; …|El valor central
+IF|condición; valor_si_sí; [valor_si_no]|Devuelve un valor u otro según una condición
+IFS|condición1; valor1; …|El valor de la primera condición que se cumple
+IFERROR|valor; valor_si_error|Cambia un error por otro valor
+IFNA|valor; valor_si_nd|Cambia el error #N/D por otro valor
+SWITCH|expresión; caso1; valor1; …; [otro]|Elige según el valor de una expresión
+AND|condición1; [condición2]; …|Verdadero si se cumplen todas
+OR|condición1; [condición2]; …|Verdadero si se cumple alguna
+NOT|condición|Lo contrario de una condición
+XOR|condición1; [condición2]; …|Verdadero si se cumple un número impar
+SUMIF|rango; criterio; [rango_suma]|Suma lo que cumple un criterio
+SUMIFS|rango_suma; rango1; criterio1; …|Suma lo que cumple varios criterios
+COUNTIF|rango; criterio|Cuenta lo que cumple un criterio
+COUNTIFS|rango1; criterio1; …|Cuenta lo que cumple varios criterios
+AVERAGEIF|rango; criterio; [rango_media]|Media de lo que cumple un criterio
+AVERAGEIFS|rango_media; rango1; criterio1; …|Media de lo que cumple varios criterios
+MAXIFS|rango_máx; rango1; criterio1; …|El mayor de los que cumplen los criterios
+MINIFS|rango_mín; rango1; criterio1; …|El menor de los que cumplen los criterios
+SUMPRODUCT|matriz1; [matriz2]; …|Multiplica elemento a elemento y suma
+SUBTOTAL|operación; rango1; …|Calcula solo con las filas visibles del filtro
+AGGREGATE|operación; opciones; rango; …|Calcula sin contar errores ni filas ocultas
+VLOOKUP|valor; tabla; columna; [aproximado]|Busca en la primera columna de una tabla
+HLOOKUP|valor; tabla; fila; [aproximado]|Busca en la primera fila de una tabla
+XLOOKUP|valor; rango_búsqueda; rango_resultado; [si_no_está]; [coincidencia]; [orden]|Busca un valor y devuelve lo que le corresponde
+LOOKUP|valor; rango_búsqueda; [rango_resultado]|Busca en un rango ordenado
+MATCH|valor; rango; [tipo]|Posición de un valor en un rango
+XMATCH|valor; rango; [coincidencia]; [orden]|Posición de un valor en un rango
+INDEX|rango; fila; [columna]|El valor que está en una posición
+OFFSET|referencia; filas; columnas; [alto]; [ancho]|Un rango desplazado desde otro
+INDIRECT|texto; [a1]|La celda que se llama como dice el texto
+CHOOSE|número; valor1; [valor2]; …|Elige un valor por su número de orden
+FILTER|rango; condición; [si_vacío]|Las filas que cumplen una condición
+SORT|rango; [columna]; [orden]; [por_columnas]|Un rango ordenado
+SORTBY|rango; por1; [orden1]; …|Un rango ordenado según otro
+UNIQUE|rango; [por_columnas]; [una_vez]|Los valores sin repetir
+SEQUENCE|filas; [columnas]; [inicio]; [paso]|Una serie de números
+TRANSPOSE|rango|Cambia filas por columnas
+VSTACK|rango1; [rango2]; …|Une rangos uno debajo de otro
+HSTACK|rango1; [rango2]; …|Une rangos uno al lado de otro
+TAKE|rango; filas; [columnas]|Las primeras o las últimas filas
+DROP|rango; filas; [columnas]|Un rango sin sus primeras o últimas filas
+CHOOSECOLS|rango; columna1; …|Algunas columnas de un rango
+CHOOSEROWS|rango; fila1; …|Algunas filas de un rango
+TOCOL|rango; [omitir]; [por_columnas]|Todo en una columna
+TOROW|rango; [omitir]; [por_columnas]|Todo en una fila
+LET|nombre1; valor1; …; cálculo|Pone nombre a pasos intermedios
+LAMBDA|parámetro1; …; cálculo|Crea una función propia
+MAP|rango; función|Aplica una función a cada valor
+REDUCE|inicial; rango; función|Acumula un resultado
+BYROW|rango; función|Aplica una función a cada fila
+BYCOL|rango; función|Aplica una función a cada columna
+ROW|[referencia]|Número de fila
+COLUMN|[referencia]|Número de columna
+ROWS|rango|Cuántas filas tiene
+COLUMNS|rango|Cuántas columnas tiene
+ROUND|número; [decimales]|Redondea
+ROUNDUP|número; [decimales]|Redondea hacia arriba
+ROUNDDOWN|número; [decimales]|Redondea hacia abajo
+TRUNC|número; [decimales]|Quita decimales
+INT|número|Redondea al entero inferior
+CEILING|número; múltiplo|Sube al múltiplo más cercano
+FLOOR|número; múltiplo|Baja al múltiplo más cercano
+MROUND|número; múltiplo|Redondea a un múltiplo
+ABS|número|Sin signo
+MOD|número; divisor|El resto de una división
+QUOTIENT|número; divisor|La parte entera de una división
+POWER|número; potencia|Eleva a una potencia
+SQRT|número|Raíz cuadrada
+EXP|número|e elevado a un número
+LN|número|Logaritmo natural
+LOG|número; [base]|Logaritmo
+LOG10|número|Logaritmo en base 10
+PI||El número pi
+PRODUCT|número1; [número2]; …|Multiplica números
+RAND||Un número al azar entre 0 y 1
+RANDBETWEEN|mínimo; máximo|Un entero al azar
+SIN|ángulo|Seno, en radianes
+COS|ángulo|Coseno, en radianes
+TAN|ángulo|Tangente, en radianes
+RADIANS|grados|De grados a radianes
+DEGREES|radianes|De radianes a grados
+TODAY||La fecha de hoy
+NOW||La fecha y la hora de ahora
+DATE|año; mes; día|Una fecha a partir de sus partes
+TIME|hora; minuto; segundo|Una hora a partir de sus partes
+YEAR|fecha|El año
+MONTH|fecha|El mes
+DAY|fecha|El día
+HOUR|hora|La hora
+MINUTE|hora|Los minutos
+SECOND|hora|Los segundos
+WEEKDAY|fecha; [tipo]|El día de la semana, del 1 al 7
+WEEKNUM|fecha; [tipo]|El número de semana
+ISOWEEKNUM|fecha|El número de semana ISO
+EDATE|fecha; meses|La fecha unos meses después
+EOMONTH|fecha; meses|El último día de un mes
+DATEDIF|inicio; fin; unidad|Tiempo entre fechas: "Y", "M", "D"…
+DAYS|fin; inicio|Días entre dos fechas
+NETWORKDAYS|inicio; fin; [festivos]|Días laborables entre dos fechas
+WORKDAY|inicio; días; [festivos]|La fecha unos días laborables después
+DATEVALUE|texto|De texto a fecha
+CONCAT|texto1; [texto2]; …|Une textos
+TEXTJOIN|separador; omitir_vacías; texto1; …|Une textos con un separador
+CONCATENATE|texto1; [texto2]; …|Une textos
+LEFT|texto; [cuántos]|Los primeros caracteres
+RIGHT|texto; [cuántos]|Los últimos caracteres
+MID|texto; inicio; cuántos|Caracteres del medio
+LEN|texto|Cuántos caracteres tiene
+UPPER|texto|En mayúsculas
+LOWER|texto|En minúsculas
+PROPER|texto|Primera letra de cada palabra en mayúscula
+TRIM|texto|Quita los espacios de más
+SUBSTITUTE|texto; viejo; nuevo; [cuál]|Cambia un texto por otro
+REPLACE|texto; inicio; cuántos; nuevo|Cambia caracteres por su posición
+FIND|buscado; texto; [inicio]|Posición de un texto; distingue mayúsculas
+SEARCH|buscado; texto; [inicio]|Posición de un texto; admite comodines
+TEXT|valor; formato|Un número con el formato que digas
+VALUE|texto|De texto a número
+TEXTSPLIT|texto; sep_columnas; [sep_filas]; …|Reparte un texto en celdas
+TEXTBEFORE|texto; separador; [cuál]; …|Lo que hay antes de un separador
+TEXTAFTER|texto; separador; [cuál]; …|Lo que hay después de un separador
+REPT|texto; veces|Repite un texto
+EXACT|texto1; texto2|Si dos textos son idénticos
+REGEXTEST|texto; patrón; [ignorar_mayúsculas]|Si un texto cumple una expresión regular
+REGEXEXTRACT|texto; patrón; [modo]; …|Saca lo que cumple una expresión regular
+REGEXREPLACE|texto; patrón; nuevo; …|Cambia lo que cumple una expresión regular
+ISBLANK|valor|Si una celda está vacía
+ISNUMBER|valor|Si es un número
+ISTEXT|valor|Si es texto
+ISERROR|valor|Si es un error
+PMT|interés; periodos; capital; [final]; [tipo]|Cuota de un préstamo
+IPMT|interés; periodo; periodos; capital; …|Intereses de una cuota
+PPMT|interés; periodo; periodos; capital; …|Capital de una cuota
+PV|interés; periodos; cuota; [final]; [tipo]|Valor actual
+FV|interés; periodos; cuota; [actual]; [tipo]|Valor futuro
+NPER|interés; cuota; capital; [final]; [tipo]|Número de periodos
+RATE|periodos; cuota; capital; …|Interés por periodo
+NPV|interés; flujo1; …|Valor neto actual
+IRR|flujos; [estimación]|Tasa interna de retorno
+XNPV|interés; flujos; fechas|Valor neto actual con fechas
+XIRR|flujos; fechas; [estimación]|Tasa interna de retorno con fechas
+STDEV.S|número1; …|Desviación estándar de una muestra
+STDEV.P|número1; …|Desviación estándar de todo el conjunto
+VAR.S|número1; …|Varianza de una muestra
+LARGE|rango; k|El k-ésimo más grande
+SMALL|rango; k|El k-ésimo más pequeño
+RANK.EQ|número; rango; [orden]|Puesto de un número en una lista
+PERCENTILE.INC|rango; k|Percentil
+QUARTILE.INC|rango; cuartil|Cuartil
+MODE.SNGL|número1; …|El valor que más se repite
+CORREL|rango1; rango2|Correlación entre dos series
+FORECAST.LINEAR|x; conocidos_y; conocidos_x|Predice con una recta
+SLOPE|conocidos_y; conocidos_x|Pendiente de la recta
+INTERCEPT|conocidos_y; conocidos_x|Corte de la recta con el eje
+CONVERT|número; de; a|Cambia de unidad: "km" a "mi"
+ACCRINTM|emisión; vencimiento; tasa; valor; [base]|Interés acumulado de un valor que lo paga todo al vencer
+ACOS|número|Arco coseno, en radianes
+ACOSH|número|Arco coseno hiperbólico
+ACOT|número|Arco cotangente, en radianes
+ACOTH|número|Arco cotangente hiperbólica
+ADD|a; b|Suma dos números
+WRAPCOLS|valores; columnas; [relleno]|Reparte una lista en filas de tantas columnas
+WRAPROWS|valores; filas; [relleno]|Reparte una lista en columnas de tantas filas
+AREAS|referencia|Cuántos rangos tiene una referencia
+ARRAYTOTEXT|rango; [formato]|Escribe un rango como un solo texto
+ASIN|número|Arco seno, en radianes
+ASINH|número|Arco seno hiperbólico
+ATAN|número|Arco tangente, en radianes
+ATAN2|x; y|Ángulo del punto (x; y), en radianes
+ATANH|número|Arco tangente hiperbólica
+BASE|número; base; [longitud]|Escribe un número en otra base
+DCOUNT|datos; campo; criterios|Cuenta los números de una tabla que cumplen los criterios
+DCOUNTA|datos; campo; criterios|Cuenta los datos de una tabla que cumplen los criterios
+DGET|datos; campo; criterios|El único dato de una tabla que cumple los criterios
+DMAX|datos; campo; criterios|El mayor de los datos que cumplen los criterios
+DMIN|datos; campo; criterios|El menor de los datos que cumplen los criterios
+DPRODUCT|datos; campo; criterios|Multiplica los datos que cumplen los criterios
+DAVERAGE|datos; campo; criterios|Media de los datos que cumplen los criterios
+DSUM|datos; campo; criterios|Suma los datos que cumplen los criterios
+BETADIST|x; alfa; beta; [a]; [b]|Distribución beta acumulada
+BETAINV|probabilidad; alfa; beta; [a]; [b]|Inversa de la distribución beta
+BIN2DEC|número|De binario a decimal
+BIN2HEX|número; [cifras]|De binario a hexadecimal
+BIN2OCT|número; [cifras]|De binario a octal
+BINOM.DIST.RANGE|ensayos; prob_éxito; mínimo; [máximo]|Probabilidad de que los éxitos estén entre dos cifras
+BINOMDIST|éxitos; ensayos; prob_éxito; acumulado|Distribución binomial
+BITRSHIFT|número; bits|Desplaza los bits a la derecha
+BITLSHIFT|número; bits|Desplaza los bits a la izquierda
+BITOR|a; b|O entre los bits de dos números
+BITXOR|a; b|O exclusivo entre los bits de dos números
+BITAND|a; b|Y entre los bits de dos números
+CHAR|código|El carácter que tiene ese código
+CELL|dato; [celda]|Información sobre una celda: "address", "row", "type"…
+CHIDIST|x; grados|Cola derecha de la distribución chi cuadrado
+CHIINV|probabilidad; grados|Inversa de la cola derecha de chi cuadrado
+CHISQ.TEST|observado; esperado|Prueba de independencia chi cuadrado
+CHITEST|observado; esperado|Prueba de independencia chi cuadrado
+CODE|texto|El código del primer carácter
+SKEW|número1; [número2]; …|Hacia qué lado se inclinan los datos
+SKEW.P|número1; [número2]; …|Asimetría de toda la población
+RSQ|valores_y; valores_x|Cuánto explica la recta: el cuadrado de la correlación
+COMBINA|número; elegidos; [repetición]|Combinaciones con repetición
+COMBIN|número; elegidos|Combinaciones posibles, sin importar el orden
+COMPLEX|real; imaginaria; [sufijo]|Forma un número complejo
+CONFIDENCE|alfa; desviación; tamaño|Margen de confianza de una media
+DECIMAL|texto; base|Pasa a decimal un número escrito en otra base
+COSH|número|Coseno hiperbólico
+COT|número|Cotangente de un ángulo en radianes
+COTH|número|Cotangente hiperbólica
+COUNTUNIQUE|valor1; [valor2]; …|Cuenta los valores distintos
+COUPDAYBS|liquidación; vencimiento; frecuencia; [base]|Días desde el último cupón
+COUPDAYS|liquidación; vencimiento; frecuencia; [base]|Días del periodo de cupón actual
+COUPDAYSNC|liquidación; vencimiento; frecuencia; [base]|Días hasta el próximo cupón
+COUPNCD|liquidación; vencimiento; frecuencia; [base]|Fecha del próximo cupón
+COUPNUM|liquidación; vencimiento; frecuencia; [base]|Cupones que quedan por cobrar
+COUPPCD|liquidación; vencimiento; frecuencia; [base]|Fecha del cupón anterior
+COVAR|valores1; valores2|Covarianza de toda la población
+COVARIANCE.S|valores1; valores2|Covarianza de una muestra
+COVARIANCE.P|valores1; valores2|Covarianza de toda la población
+GROWTH|valores_y; [valores_x]; [nuevos_x]; [constante]|Predice valores con una curva exponencial
+CRITBINOM|ensayos; prob_éxito; alfa|Menor número de éxitos que alcanza una probabilidad
+CSC|número|Cosecante de un ángulo en radianes
+CSCH|número|Cosecante hiperbólica
+QUARTILE|rango; cuarto|El cuartil que pidas, de 0 a 4
+QUARTILE.EXC|rango; cuarto|Cuartil sin contar los extremos
+KURT|número1; [número2]; …|Lo picuda que es la distribución de los datos
+DB|costo; residual; vida; periodo; [meses]|Amortización por saldo fijo
+DDB|costo; residual; vida; periodo; [factor]|Amortización por doble saldo decreciente
+DEC2BIN|número; [cifras]|De decimal a binario
+DEC2HEX|número; [cifras]|De decimal a hexadecimal
+DEC2OCT|número; [cifras]|De decimal a octal
+FIXED|número; [decimales]; [sin_puntos]|Escribe un número como texto con esos decimales
+DELTA|a; [b]|1 si los dos números son iguales y 0 si no
+STDEV|número1; [número2]; …|Desviación estándar de una muestra
+STDEVA|valor1; [valor2]; …|Desviación de una muestra; los textos cuentan como 0
+STDEVP|número1; [número2]; …|Desviación estándar de toda la población
+STDEVPA|valor1; [valor2]; …|Desviación de la población; los textos cuentan como 0
+DEVSQ|número1; [número2]; …|Suma de los cuadrados de las distancias a la media
+AVEDEV|número1; [número2]; …|Distancia media de los datos a su media
+WORKDAY.INTL|inicio; días; [fin_de_semana]; [festivos]|Fecha tras unos días laborables, con tu fin de semana
+NETWORKDAYS.INTL|inicio; fin; [fin_de_semana]; [festivos]|Días laborables entre dos fechas, con tu fin de semana
+DAYS360|inicio; fin; [método]|Días entre dos fechas con meses de 30 días
+ADDRESS|fila; columna; [absoluta]; [a1]; [hoja]|Escribe la dirección de una celda como texto
+DISC|liquidación; vencimiento; precio; rescate; [base]|Tasa de descuento de un valor
+WEIBULL.DIST|x; alfa; beta; acumulado|Distribución de Weibull
+BETA.DIST|x; alfa; beta; acumulado; [a]; [b]|Distribución beta
+BINOM.DIST|éxitos; ensayos; prob_éxito; acumulado|Distribución binomial
+CHISQ.DIST|x; grados; acumulado|Distribución chi cuadrado
+CHISQ.DIST.RT|x; grados|Cola derecha de la distribución chi cuadrado
+EXPON.DIST|x; lambda; acumulado|Distribución exponencial
+F.DIST.RT|x; grados1; grados2|Cola derecha de la distribución F
+F.DIST|x; grados1; grados2; acumulado|Distribución F
+GAMMA.DIST|x; alfa; beta; acumulado|Distribución gamma
+HYPGEOM.DIST|éxitos; muestra; éxitos_población; población; acumulado|Distribución hipergeométrica
+LOGNORM.DIST|x; media; desviación; acumulado|Distribución logarítmico-normal
+NORMDIST|x; media; desviación; acumulado|Distribución normal
+NORMSDIST|z|Distribución normal estándar acumulada
+NORMSINV|probabilidad|Inversa de la normal estándar
+NORM.S.DIST|z; acumulado|Distribución normal estándar
+NORMINV|probabilidad; media; desviación|Inversa de la distribución normal
+NORM.DIST|x; media; desviación; acumulado|Distribución normal
+T.DIST.2T|x; grados|Distribución t de dos colas
+T.DIST.RT|x; grados|Cola derecha de la distribución t
+T.DIST|x; grados; acumulado|Distribución t de Student
+DIVIDE|a; b|Divide dos números
+DOLLARDE|precio; fracción|De precio en fracciones a precio decimal
+DOLLARFR|precio; fracción|De precio decimal a precio en fracciones
+DSTDEV|datos; campo; criterios|Desviación de la muestra que cumple los criterios
+DSTDEVP|datos; campo; criterios|Desviación de la población que cumple los criterios
+DURATION|liquidación; vencimiento; cupón; rendimiento; frecuencia; [base]|Duración de Macaulay de un bono
+DVAR|datos; campo; criterios|Varianza de la muestra que cumple los criterios
+DVARP|datos; campo; criterios|Varianza de la población que cumple los criterios
+ENCODEURL|texto|Prepara un texto para ponerlo en una dirección web
+EQ|a; b|Si dos valores son iguales
+ERF.PRECISE|x|Función de error entre 0 y x
+ERFC.PRECISE|x|Función de error complementaria
+STEYX|valores_y; valores_x|Error típico de la recta de regresión
+ISODD|número|Si un número es impar
+ISEVEN|número|Si un número es par
+ISERR|valor|Si es un error distinto de #N/D
+ISFORMULA|celda|Si la celda tiene una fórmula
+ISLOGICAL|valor|Si es VERDADERO o FALSO
+ISNA|valor|Si es el error #N/D
+ISNONTEXT|valor|Si no es un texto
+ISREF|valor|Si es una referencia a celdas
+LINEST|valores_y; [valores_x]; [constante]; [estadísticas]|Pendiente y corte de la recta que mejor encaja
+EXPAND|rango; filas; [columnas]; [relleno]|Amplía un rango hasta el tamaño que digas
+EXPONDIST|x; lambda; acumulado|Distribución exponencial
+F.TEST|valores1; valores2|Probabilidad de que dos varianzas sean iguales
+FACT|número|Factorial
+FACTDOUBLE|número|Factorial doble: salta de dos en dos
+FALSE||El valor lógico FALSO
+FDIST|x; grados1; grados2|Cola derecha de la distribución F
+FINDB|buscado; texto; [desde]|Posición de un texto dentro de otro, en bytes
+FINV|probabilidad; grados1; grados2|Inversa de la cola derecha de F
+FISHER|x|Transformación de Fisher
+FLATTEN|rango1; [rango2]; …|Pone varios rangos en una sola columna
+FORMULATEXT|celda|La fórmula de una celda, como texto
+YEARFRAC|inicio; fin; [base]|Parte del año que hay entre dos fechas
+FREQUENCY|datos; límites|Cuántos datos caen en cada tramo
+FTEST|valores1; valores2|Probabilidad de que dos varianzas sean iguales
+ERF|desde; [hasta]|Función de error de Gauss
+ERFC|x|Función de error complementaria
+GAMMA|número|Función gamma
+GAMMALN|x|Logaritmo natural de la función gamma
+GAMMADIST|x; alfa; beta; acumulado|Distribución gamma
+GAMMAINV|probabilidad; alfa; beta|Inversa de la distribución gamma
+GAMMALN.PRECISE|x|Logaritmo natural de la función gamma
+GAUSS|z|Probabilidad entre la media y z desviaciones
+GT|a; b|Si el primero es mayor
+GTE|a; b|Si el primero es mayor o igual
+HEX2BIN|número; [cifras]|De hexadecimal a binario
+HEX2DEC|número|De hexadecimal a decimal
+HEX2OCT|número; [cifras]|De hexadecimal a octal
+HYPERLINK|dirección; [texto]|Muestra el texto de un enlace
+SHEET|[referencia]|Número de la hoja
+SHEETS|[referencia]|Cuántas hojas hay
+TIMEVALUE|texto|Convierte en hora un texto como "14:30"
+HYPGEOMDIST|éxitos; muestra; éxitos_población; población|Distribución hipergeométrica
+IMABS|complejo|Módulo de un número complejo
+IMAGINARY|complejo|Parte imaginaria de un complejo
+IMARGUMENT|complejo|Ángulo de un complejo, en radianes
+IMCONJUGATE|complejo|Conjugado de un complejo
+IMCOS|complejo|Coseno de un complejo
+IMCOSH|complejo|Coseno hiperbólico de un complejo
+IMCOT|complejo|Cotangente de un complejo
+IMCSC|complejo|Cosecante de un complejo
+IMCSCH|complejo|Cosecante hiperbólica de un complejo
+IMDIV|a; b|Divide dos complejos
+IMEXP|complejo|Exponencial de un complejo
+IMLN|complejo|Logaritmo natural de un complejo
+IMLOG10|complejo|Logaritmo decimal de un complejo
+IMLOG2|complejo|Logaritmo en base 2 de un complejo
+IMPOWER|complejo; exponente|Eleva un complejo a una potencia
+IMPRODUCT|complejo1; [complejo2]; …|Multiplica complejos
+IMREAL|complejo|Parte real de un complejo
+IMSEC|complejo|Secante de un complejo
+IMSECH|complejo|Secante hiperbólica de un complejo
+IMSIN|complejo|Seno de un complejo
+IMSINH|complejo|Seno hiperbólico de un complejo
+IMSQRT|complejo|Raíz cuadrada de un complejo
+IMSUB|a; b|Resta dos complejos
+IMSUM|complejo1; [complejo2]; …|Suma complejos
+IMTAN|complejo|Tangente de un complejo
+EFFECT|tasa_nominal; periodos|Interés anual efectivo
+ISPMT|tasa; periodo; periodos; valor|Interés de un préstamo que devuelve siempre el mismo capital
+CONFIDENCE.NORM|alfa; desviación; tamaño|Margen de confianza de una media, con la normal
+CONFIDENCE.T|alfa; desviación; tamaño|Margen de confianza de una media, con la t
+INTRATE|liquidación; vencimiento; inversión; rescate; [base]|Tasa de interés de un valor invertido por completo
+BETA.INV|probabilidad; alfa; beta; [a]; [b]|Inversa de la distribución beta
+BINOM.INV|ensayos; prob_éxito; alfa|Menor número de éxitos que alcanza una probabilidad
+CHISQ.INV|probabilidad; grados|Inversa de la distribución chi cuadrado
+CHISQ.INV.RT|probabilidad; grados|Inversa de la cola derecha de chi cuadrado
+F.INV|probabilidad; grados1; grados2|Inversa de la distribución F
+F.INV.RT|probabilidad; grados1; grados2|Inversa de la cola derecha de F
+GAMMA.INV|probabilidad; alfa; beta|Inversa de la distribución gamma
+LOGNORM.INV|probabilidad; media; desviación|Inversa de la distribución logarítmico-normal
+NORM.INV|probabilidad; media; desviación|Inversa de la distribución normal
+NORM.S.INV|probabilidad|Inversa de la normal estándar
+T.INV|probabilidad; grados|Inversa de la distribución t
+T.INV.2T|probabilidad; grados|Inversa de la distribución t de dos colas
+ISBETWEEN|valor; mínimo; máximo; [incluye_mínimo]; [incluye_máximo]|Si un valor está entre otros dos
+ISO.CEILING|número; [múltiplo]|Redondea hacia arriba al múltiplo más cercano
+ISOMITTED|argumento|Si falta un argumento de LAMBDA
+RANK|número; rango; [orden]|Puesto que ocupa un número
+RANK.AVG|número; rango; [orden]|Puesto que ocupa un número; los empates se reparten
+JOIN|separador; valor1; [valor2]; …|Une valores con un separador
+LEFTB|texto; [bytes]|Primeros bytes de un texto
+LENB|texto|Longitud de un texto en bytes
+CLEAN|texto|Quita los caracteres que no se pueden imprimir
+LOGEST|valores_y; [valores_x]; [constante]; [estadísticas]|Curva exponencial que mejor encaja
+LOGINV|probabilidad; media; desviación|Inversa de la distribución logarítmico-normal
+LOGNORMDIST|x; media; desviación|Distribución logarítmico-normal acumulada
+LT|a; b|Si el primero es menor
+LTE|a; b|Si el primero es menor o igual
+GCD|número1; [número2]; …|Máximo común divisor
+LCM|número1; [número2]; …|Mínimo común múltiplo
+MUNIT|tamaño|Matriz identidad
+MAKEARRAY|filas; columnas; lambda|Crea una tabla calculando cada celda
+RANDARRAY|[filas]; [columnas]; [mínimo]; [máximo]; [enteros]|Tabla de números al azar
+MAXA|valor1; [valor2]; …|El mayor; los textos cuentan como 0
+GESTEP|número; [límite]|1 si llega al límite y 0 si no
+MDETERM|matriz|Determinante de una matriz
+MDURATION|liquidación; vencimiento; cupón; rendimiento; frecuencia; [base]|Duración modificada de un bono
+TRIMMEAN|rango; parte|Media sin contar los valores extremos
+HARMEAN|número1; [número2]; …|Media armónica
+GEOMEAN|número1; [número2]; …|Media geométrica
+MIDB|texto; desde; bytes|Parte de un texto, contando en bytes
+MINA|valor1; [valor2]; …|El menor; los textos cuentan como 0
+MINUS|a; b|Resta dos números
+MINVERSE|matriz|Matriz inversa
+MMULT|matriz1; matriz2|Multiplica dos matrices
+MODE|número1; [número2]; …|El número que más se repite
+MODE.MULT|número1; [número2]; …|Todos los números que más se repiten
+DOLLAR|número; [decimales]|Escribe un número como texto con moneda
+MULTINOMIAL|número1; [número2]; …|Factorial de la suma entre el producto de factoriales
+FLOOR.PRECISE|número; [múltiplo]|Redondea hacia abajo al múltiplo más cercano
+FLOOR.MATH|número; [múltiplo]; [modo]|Redondea hacia abajo al múltiplo; eliges qué pasa con los negativos
+CEILING.PRECISE|número; [múltiplo]|Redondea hacia arriba al múltiplo más cercano
+CEILING.MATH|número; [múltiplo]; [modo]|Redondea hacia arriba al múltiplo; eliges qué pasa con los negativos
+MULTIPLY|a; b|Multiplica dos números
+N|valor|Convierte un valor en número
+NE|a; b|Si dos valores son distintos
+NEGBINOM.DIST|fracasos; éxitos; prob_éxito; acumulado|Distribución binomial negativa
+NEGBINOMDIST|fracasos; éxitos; prob_éxito|Distribución binomial negativa
+NA||El error #N/D
+STANDARDIZE|x; media; desviación|A cuántas desviaciones está de la media
+ARABIC|texto|De números romanos a cifras
+ROMAN|número; [forma]|Escribe un número en romanos
+OCT2BIN|número; [cifras]|De octal a binario
+OCT2DEC|número|De octal a decimal
+OCT2HEX|número; [cifras]|De octal a hexadecimal
+PDURATION|tasa; valor_actual; valor_final|Periodos que tarda una inversión en llegar a un valor
+CUMIPMT|tasa; periodos; valor; desde; hasta; tipo|Intereses pagados entre dos periodos
+CUMPRINC|tasa; periodos; valor; desde; hasta; tipo|Capital devuelto entre dos periodos
+PEARSON|valores1; valores2|Correlación entre dos grupos de datos
+PERCENTILE|rango; k|Valor por debajo del cual queda esa parte de los datos
+PERCENTILE.EXC|rango; k|Percentil sin contar los extremos
+PERCENTOF|parte; total|Qué porcentaje del total es una parte
+PERMUT|número; elegidos|Ordenaciones posibles
+PERMUTATIONA|número; elegidos|Ordenaciones posibles con repetición
+PHI|x|Densidad de la normal estándar
+POISSON|x; media; acumulado|Distribución de Poisson
+POISSON.DIST|x; media; acumulado|Distribución de Poisson
+POW|base; exponente|Eleva un número a una potencia
+PRICE|liquidación; vencimiento; cupón; rendimiento; rescate; frecuencia; [base]|Precio de un bono por cada 100
+PRICEDISC|liquidación; vencimiento; descuento; rescate; [base]|Precio de un valor con descuento por cada 100
+PROB|valores; probabilidades; mínimo; [máximo]|Probabilidad de estar entre dos límites
+AVERAGEA|valor1; [valor2]; …|Media; los textos cuentan como 0
+FORECAST|x; valores_y; valores_x|Predice un valor con una recta
+FISHERINV|y|Inversa de la transformación de Fisher
+SQRTPI|número|Raíz cuadrada de un número por pi
+PERCENTRANK|rango; x; [cifras]|Qué parte de los datos queda por debajo
+PERCENTRANK.EXC|rango; x; [cifras]|Parte de los datos por debajo, sin los extremos
+PERCENTRANK.INC|rango; x; [cifras]|Parte de los datos por debajo, con los extremos
+RECEIVED|liquidación; vencimiento; inversión; descuento; [base]|Lo que se cobra al vencer un valor
+ODD|número|Redondea hacia fuera al siguiente impar
+EVEN|número|Redondea hacia fuera al siguiente par
+REGEXMATCH|texto; patrón|Si un texto encaja con una expresión regular
+REPLACEB|texto; desde; bytes; nuevo|Cambia una parte del texto, contando en bytes
+RIGHTB|texto; [bytes]|Últimos bytes de un texto
+RRI|periodos; valor_actual; valor_final|Interés que lleva de un valor a otro
+SCAN|inicial; rango; lambda|Va acumulando y devuelve cada paso
+SEARCHB|buscado; texto; [desde]|Busca un texto sin mirar mayúsculas, en bytes
+SEC|número|Secante de un ángulo en radianes
+SECH|número|Secante hiperbólica
+SINH|número|Seno hiperbólico
+SIGN|número|1, 0 o −1 según el signo
+SINGLE|valor|Un solo valor del rango: el de la misma fila o columna
+SLN|costo; residual; vida|Amortización lineal de cada periodo
+SPLIT|texto; separador; [por_carácter]; [quitar_vacíos]|Parte un texto en varias celdas
+SUMSQ|número1; [número2]; …|Suma los cuadrados
+SERIESSUM|x; exponente; paso; coeficientes|Suma una serie de potencias
+SUMX2PY2|valores_x; valores_y|Suma de x² + y²
+SUMX2MY2|valores_x; valores_y|Suma de x² − y²
+SUMXMY2|valores_x; valores_y|Suma de (x − y)²
+SYD|costo; residual; vida; periodo|Amortización por suma de dígitos
+T|valor|El valor si es texto y, si no, nada
+T.TEST|valores1; valores2; colas; tipo|Probabilidad de que dos medias sean iguales
+TANH|número|Tangente hiperbólica
+NOMINAL|tasa_efectiva; periodos|Interés nominal anual
+TBILLEQ|liquidación; vencimiento; descuento|Rendimiento de una letra del Tesoro como si fuera un bono
+TBILLPRICE|liquidación; vencimiento; descuento|Precio de una letra del Tesoro por cada 100
+TBILLYIELD|liquidación; vencimiento; precio|Rendimiento de una letra del Tesoro
+TDIST|x; grados; colas|Distribución t de Student
+TREND|valores_y; [valores_x]; [nuevos_x]; [constante]|Predice valores con una recta
+TINV|probabilidad; grados|Inversa de la distribución t de dos colas
+TYPE|valor|Qué clase de valor es: 1 número, 2 texto, 4 lógico, 16 error, 64 matriz
+ERROR.TYPE|error|Número que corresponde a cada error
+MIRR|flujos; interés_financiación; interés_reinversión|Rentabilidad interna modificada
+TRIMRANGE|rango; [filas]; [columnas]|Quita las filas y columnas vacías de los bordes
+TTEST|valores1; valores2; colas; tipo|Probabilidad de que dos medias sean iguales
+UNICHAR|número|El carácter Unicode de ese número
+UNICODE|texto|Número Unicode del primer carácter
+NUMBERVALUE|texto; [decimal]; [miles]|Convierte en número un texto con los separadores que digas
+VALUETOTEXT|valor; [formato]|Escribe un valor como texto
+VAR|número1; [número2]; …|Varianza de una muestra
+VAR.P|número1; [número2]; …|Varianza de toda la población
+VARA|valor1; [valor2]; …|Varianza de una muestra; los textos cuentan como 0
+VARP|número1; [número2]; …|Varianza de toda la población
+VARPA|valor1; [valor2]; …|Varianza de la población; los textos cuentan como 0
+VDB|costo; residual; vida; desde; hasta; [factor]; [sin_cambio]|Amortización entre dos periodos, por saldo decreciente
+TRUE||El valor lógico VERDADERO
+FVSCHEDULE|capital; tasas|Valor final con intereses que van cambiando
+WEIBULL|x; alfa; beta; acumulado|Distribución de Weibull
+YIELD|liquidación; vencimiento; cupón; precio; rescate; frecuencia; [base]|Rendimiento de un bono
+YIELDDISC|liquidación; vencimiento; precio; rescate; [base]|Rendimiento anual de un valor con descuento
+Z.TEST|rango; x; [sigma]|Probabilidad de una prueba z de una cola
+ZTEST|rango; x; [sigma]|Probabilidad de una prueba z de una cola
